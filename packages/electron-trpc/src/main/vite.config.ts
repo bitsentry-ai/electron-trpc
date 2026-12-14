@@ -2,6 +2,13 @@
 import path from 'path';
 import { defineConfig } from 'vite';
 
+const isExternal = (id: string) =>
+  id === 'electron' ||
+  id === '@trpc/server' ||
+  id.startsWith('@trpc/server/') ||
+  id === '@trpc/client' ||
+  id.startsWith('@trpc/client/');
+
 module.exports = defineConfig({
   base: './',
   build: {
@@ -13,7 +20,7 @@ module.exports = defineConfig({
     },
     outDir: path.resolve(__dirname, '../../dist'),
     rollupOptions: {
-      external: ['electron'],
+      external: isExternal,
     },
   },
 });

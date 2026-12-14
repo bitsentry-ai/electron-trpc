@@ -1,15 +1,9 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
+  "ignore": ["examples/**", "www/**"],
   "workspaces": {
     "packages/electron-trpc": {
-      "entry": ["src/{main,renderer}.ts"],
-      "ignoreDependencies": ["react"]
-    },
-    "examples/basic-react": {
-      "entry": ["electron/index.ts", "preload/preload.ts", "index.e2e.ts"]
-    },
-    "examples/basic-react-superjson": {
-      "entry": ["electron/index.ts", "preload/preload.ts"]
+      "entry": ["src/{main,renderer}.ts"]
     }
   }
 }

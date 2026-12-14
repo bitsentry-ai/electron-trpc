@@ -14,7 +14,7 @@
     "@trpc/react-query": "11.10.0",
     "@trpc/server": "11.10.0",
     "electron": "40.6.0",
-    "electron-trpc": "workspace:*",
+    "electron-trpc": "file:../../packages/electron-trpc",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
     "zod": "^4.3.6"
