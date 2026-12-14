@@ -47,6 +47,12 @@ jobs:
       - name: Install Playwright runtime dependencies
         run: pnpm exec playwright install-deps
       - run: pnpm build
+      - name: Install and build basic-react example
+        run: |
+          pnpm --dir examples/basic-react install --ignore-workspace --no-frozen-lockfile
+          pnpm --dir examples/basic-react build
+        env:
+          ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
       - run: xvfb-run --auto-servernum -- pnpm test:e2e
         env:
           ELECTRON_NO_SANDBOX: '1'
